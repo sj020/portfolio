@@ -3,7 +3,7 @@
 export const profile = {
   name: 'Sidhant Jain',
   headline: 'Senior AI Engineer at Tredence',
-  heroLine: 'building production GenAI and RAG systems.',
+  heroLine: 'building Agentic Harnesses.',
   intro:
     'I build LLM-powered products, from multi-agent RAG systems to document AI, and deploy them as production services on Azure.',
   // Shown as a green badge above the headline. Leave empty to hide it.
