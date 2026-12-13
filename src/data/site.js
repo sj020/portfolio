@@ -86,7 +86,7 @@ export const projects = [
     org: 'Personal project',
     demo: '', // TODO: paste the live demo URL here; the "Try live demo" button appears once set
     demoHost: '', // e.g. 'Hugging Face Spaces'
-    code: '',
+    code: 'https://github.com/sj020/News-Genie',
     desc: 'Led a team of five to build a news headline summarizer, fine-tuning a transformer with transfer learning in batches. 77% ROUGE score; Dockerized backend on Azure Web Apps.',
   },
   {
