@@ -11,7 +11,7 @@ export const profile = {
   // Path or URL to a headshot (e.g. '/headshot.jpg' placed in /public). Empty shows initials.
   photo: '',
   // Résumé PDF: put the file in /public and set its path (e.g. 'resume.pdf'). Empty hides every résumé link.
-  resumeUrl: '',
+  resumeUrl: 'resume.pdf',
   email: 'sidhantjainoff@gmail.com',
   linkedin: 'https://www.linkedin.com/in/sidjain20',
   linkedinLabel: '/in/sidjain20',
