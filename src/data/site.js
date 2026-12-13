@@ -139,3 +139,7 @@ export const contact = {
 export const resumeHref = !profile.resumeUrl || /^https?:/.test(profile.resumeUrl)
   ? profile.resumeUrl
   : import.meta.env.BASE_URL.replace(/\/?$/, '/') + profile.resumeUrl.replace(/^\//, '');
+
+// Blog posts, newest first. Each: { title, summary, date: 'YYYY-MM-DD', url, platform (optional, e.g. 'Medium') }.
+// While this list is empty the Blog page shows a "coming soon" note.
+export const blogs = [];

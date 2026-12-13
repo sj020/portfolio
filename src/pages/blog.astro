@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import { blogs } from '../data/site.js';
+const fmt = (d) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+---
+<Base title="Blog" current="blog">
+  <div class="head rise">
+    <div class="eyebrow">Writing</div>
+    <h1>Blog</h1>
+    <p>Notes on GenAI, RAG and shipping ML to production.</p>
+  </div>
+  {blogs.length === 0
+    ? <p class="card empty rise d1">New posts are on the way. Check back soon.</p>
+    : <ul class="grid">
+        {blogs.map((b, i) => (
+          <li class={`card lift rise d${Math.min(i % 4, 3)}`}>
+            <div class="meta"><time datetime={b.date}>{fmt(b.date)}</time>{b.platform && <span> · {b.platform}</span>}</div>
+            <h2><a href={b.url} target="_blank" rel="noopener">{b.title}<span class="sr"> (opens in a new tab)</span></a></h2>
+            <p>{b.summary}</p>
+            <span class="read" aria-hidden="true">Read post ↗</span>
+          </li>
+        ))}
+      </ul>}
+</Base>
+
+<style>
+  .head { padding: 72px 0 32px; display: flex; flex-direction: column; gap: 12px; }
+  h1 { font-size: 40px; }
+  .head p { margin: 0; font-size: 17px; color: var(--muted); }
+  .empty { margin: 0; padding: 32px; font-size: 16px; color: var(--muted); }
+  .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+  .grid li { position: relative; padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+  .meta { font-size: 13px; font-weight: 500; color: var(--muted); }
+  h2 { font-size: 20px; line-height: 1.3; }
+  h2 a { color: var(--ink); text-decoration: none; }
+  h2 a::after { content: ''; position: absolute; inset: 0; border-radius: 16px; } /* whole card is the link */
+  .grid li:hover h2 a { color: var(--accent); }
+  .grid p { margin: 0; font-size: 15px; line-height: 1.6; }
+  .read { margin-top: auto; padding-top: 6px; font-size: 14px; font-weight: 600; color: var(--accent); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (max-width: 640px) { .head { padding-top: 48px; } .grid { grid-template-columns: 1fr; } }
+</style>
