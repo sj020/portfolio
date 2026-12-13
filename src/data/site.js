@@ -143,3 +143,6 @@ export const resumeHref = !profile.resumeUrl || /^https?:/.test(profile.resumeUr
 // Blog posts, newest first. Each: { title, summary, date: 'YYYY-MM-DD', url, platform (optional, e.g. 'Medium') }.
 // While this list is empty the Blog page shows a "coming soon" note.
 export const blogs = [];
+
+// Visitor analytics (GoatCounter: free, no cookies). Set to your site code, e.g. 'sidhant' for sidhant.goatcounter.com. Empty turns it off.
+export const goatcounter = '';
