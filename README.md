@@ -1,4 +1,4 @@
-> ✨ **This site is fully vibe coded.** Every line was written with AI (Claude), from the design mockups to the code and the deployment setup.
+> ✨ **This site is fully vibe coded.** Every line was written with Claude, from the design mockups to the code and the deployment setup.
 
 # Sidhant Jain · Portfolio
 
