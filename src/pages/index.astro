@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import { profile, about } from '../data/site.js';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const initials = profile.name.split(' ').map((w) => w[0]).join('');
+---
+<Base current="about">
+  <section class="hero">
+    <div class="hero-text">
+      {profile.status && <div class="status rise"><span aria-hidden="true"></span>{profile.status}</div>}
+      <h1 class="rise">Hi, I'm {profile.name}.<br />{profile.headline}, {profile.heroLine}</h1>
+      <p class="lead rise d1">{profile.intro}</p>
+      <div class="ctas rise d2">
+        <a class="btn btn-primary" href={`${base}projects/`}>See my work</a>
+        <a class="btn btn-outline" href={`${base}contact/`}>Get in touch</a>
+      </div>
+    </div>
+    {profile.photo
+      ? <img class="photo rise d2" src={profile.photo} alt={`Photo of ${profile.name}`} width="360" height="360" />
+      : <div class="photo initials rise d2" aria-hidden="true">{initials}</div>}
+  </section>
+
+  <section class="about rise d3" aria-labelledby="about-h">
+    <div class="about-text">
+      <h2 id="about-h">About me</h2>
+      <p>{about.story}</p>
+    </div>
+    <ul class="stats">
+      {about.highlights.map((h) => (
+        <li class="card lift"><div class="stat">{h.value}</div><div>{h.label}</div></li>
+      ))}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .hero { display: flex; flex-wrap: wrap; align-items: center; gap: 56px; padding: 96px 0 80px; }
+  .hero-text { flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+  .status { display: inline-flex; align-self: flex-start; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: var(--ok-text); background: var(--ok-bg); padding: 6px 12px; border-radius: 999px; }
+  .status span { width: 8px; height: 8px; border-radius: 50%; background: var(--ok-dot); }
+  h1 { font-size: clamp(36px, 6vw, 60px); line-height: 1.05; letter-spacing: -0.02em; }
+  .lead { margin: 0; font-size: 19px; line-height: 1.6; color: var(--muted); max-width: 600px; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+  .photo { flex: 1 1 260px; max-width: 360px; width: 100%; height: auto; aspect-ratio: 1 / 1; border-radius: 24px; object-fit: cover; }
+  .initials { display: flex; align-items: center; justify-content: center; background: var(--media-bg); color: var(--media-text); font-family: 'Space Grotesk', sans-serif; font-size: 96px; font-weight: 700; }
+  .about { border-top: 1px solid var(--line); padding: 64px 0 48px; display: flex; flex-wrap: wrap; gap: 56px; }
+  .about-text { flex: 1 1 280px; min-width: 0; }
+  h2 { font-size: 32px; margin-bottom: 16px; }
+  .about-text p { margin: 0; font-size: 16px; line-height: 1.7; }
+  .stats { align-self: flex-start; flex: 2 1 560px; min-width: 0; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; }
+  .stats li { padding: 24px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; }
+  .stat { font-family: 'Space Grotesk', sans-serif; font-size: 36px; font-weight: 700; color: var(--accent); }
+  @media (max-width: 640px) { .hero { padding: 56px 0 48px; gap: 32px; } .stats { flex-basis: 100%; } }
+</style>

@@ -1,0 +1,101 @@
+---
+import Base from '../layouts/Base.astro';
+import { projects, skills } from '../data/site.js';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const cats = ['All', ...new Set(projects.map((p) => p.cat))];
+---
+<Base title="Projects" current="projects">
+  <div class="head rise">
+    <div>
+      <div class="eyebrow">Selected work</div>
+      <h1>Projects I'm proud of</h1>
+    </div>
+    <div class="filters" role="group" aria-label="Filter projects" hidden>
+      {cats.map((c, i) => <button type="button" data-cat={c} aria-pressed={i === 0 ? 'true' : 'false'}>{c}</button>)}
+    </div>
+  </div>
+
+  <div class="grid">
+    {projects.map((p, i) => (
+      <article class={`card lift rise d${Math.min(i % 4, 3)}`} data-cat={p.cat}>
+        <div class="media" aria-hidden="true">
+          <span class="initial">{p.name}</span>
+          {p.demo
+            ? <span class="badge live"><span></span>Live demo{p.demoHost ? ` · ${p.demoHost}` : ''}</span>
+            : <span class="badge">{p.org}</span>}
+        </div>
+        <div class="body">
+          <div class="cat">{p.cat}</div>
+          <h2>{p.name}</h2>
+          <p>{p.desc}</p>
+          <div class="actions">
+            {p.demo && <a class="btn btn-primary small" href={p.demo} target="_blank" rel="noopener" aria-label={`Try live demo of ${p.name} (opens in a new tab)`}>Try live demo ↗</a>}
+            {p.code && <a class="btn btn-outline small" href={p.code} target="_blank" rel="noopener" aria-label={`Code for ${p.name} (opens in a new tab)`}>Code</a>}
+            {!p.demo && p.cat === 'Personal' && <span class="soon">Live demo coming soon</span>}
+            {!p.demo && p.cat !== 'Personal' && <a class="more" href={`${base}experience/`}>See it in my experience →</a>}
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <section class="skills" aria-labelledby="skills-h">
+    <h2 id="skills-h">Skills &amp; tools</h2>
+    <div class="skill-grid">
+      {skills.map((g) => (
+        <div>
+          <h3>{g.group}</h3>
+          <ul>{g.items.map((s) => <li>{s}</li>)}</ul>
+        </div>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<script is:inline>
+  (function () {
+    var group = document.querySelector('.filters');
+    group.hidden = false; // filters only appear when JS can run them
+    var btns = group.querySelectorAll('button'), cards = document.querySelectorAll('.grid article');
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+        cards.forEach(function (c) { c.hidden = b.dataset.cat !== 'All' && c.dataset.cat !== b.dataset.cat; });
+      });
+    });
+  })();
+</script>
+
+<style>
+  .head { padding-top: 72px; margin-bottom: 32px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; }
+  .head > div:first-child { display: flex; flex-direction: column; gap: 12px; }
+  h1 { font-size: 40px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+  .filters[hidden] { display: none; }
+  .filters button { font: 500 14px Inter, sans-serif; min-height: 44px; padding: 0 16px; border-radius: 999px; cursor: pointer; background: var(--surface); color: var(--text); border: 1px solid var(--line-strong); }
+  .filters button[aria-pressed='true'] { background: var(--strong-bg); color: var(--on-strong); border-color: var(--strong-bg); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+  article { overflow: hidden; display: flex; flex-direction: column; }
+  article[hidden] { display: none; }
+  .media { aspect-ratio: 16 / 9; background: var(--media-bg); color: var(--media-text); display: flex; align-items: center; justify-content: center; padding: 24px; position: relative; text-align: center; }
+  .initial { font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; opacity: .85; }
+  .badge { position: absolute; top: 12px; left: 12px; font-size: 12px; font-weight: 600; color: var(--text); background: var(--surface); border: 1px solid var(--line); padding: 4px 10px; border-radius: 999px; }
+  .badge.live { display: inline-flex; align-items: center; gap: 6px; color: var(--ok-text); background: var(--ok-bg); border-color: transparent; }
+  .badge.live span { width: 7px; height: 7px; border-radius: 50%; background: var(--ok-dot); }
+  .body { padding: 20px 22px 24px; display: flex; flex-direction: column; gap: 8px; flex-grow: 1; }
+  .cat { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  .body h2 { font-size: 20px; }
+  .body p { margin: 0; font-size: 14px; line-height: 1.6; }
+  .actions { margin-top: auto; padding-top: 8px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .small { font-size: 14px; padding: 0 14px; border-radius: 8px; }
+  .more { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; font-size: 14px; font-weight: 600; }
+  .soon { font-size: 14px; font-weight: 600; color: var(--muted); min-height: 44px; display: inline-flex; align-items: center; }
+  .skills { margin-top: 80px; border-top: 1px solid var(--line); padding-top: 56px; display: flex; flex-wrap: wrap; gap: 40px; }
+  .skills > h2 { flex: 1 1 220px; font-size: 32px; }
+  .skill-grid { flex: 3 1 600px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 32px 24px; }
+  .skill-grid > div { display: flex; flex-direction: column; gap: 12px; }
+  h3 { font-family: Inter, sans-serif; font-size: 15px; }
+  .skill-grid ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .skill-grid li { font-size: 13px; background: var(--surface); border: 1px solid var(--line); padding: 6px 12px; border-radius: 999px; }
+  @media (max-width: 640px) { .head { padding-top: 48px; } .grid { grid-template-columns: 1fr; } .skill-grid { flex-basis: 100%; } }
+</style>

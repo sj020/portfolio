@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import { profile, contact } from '../data/site.js';
+---
+<Base title="Contact" current="contact">
+  <div class="layout">
+    <div class="info rise">
+      <div class="eyebrow">Contact</div>
+      <h1>Let's work together</h1>
+      <p>{contact.blurb}</p>
+      <ul class="links">
+        <li><a href={`mailto:${profile.email}`}><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>{profile.email}</a></li>
+        <li><a href={profile.linkedin}><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"></rect><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"></path></svg>LinkedIn: {profile.linkedinLabel}</a></li>
+        <li><a href={profile.github}><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5a3 3 0 0 0-1-2.5c3 0 6-2 6-5.5a4.5 4.5 0 0 0-1.2-3.2 4 4 0 0 0-.1-3.3s-1-.3-3.3 1.2a11 11 0 0 0-6 0C7.1 2.7 6.1 3 6.1 3a4 4 0 0 0-.1 3.3A4.5 4.5 0 0 0 4.8 9.5C4.8 13 7.8 15 10.8 15a3 3 0 0 0-1 2.5V21"></path></svg>GitHub: {profile.githubLabel}</a></li>
+      </ul>
+    </div>
+    <div class="card form-card rise d1">
+      <form id="contact-form" action={profile.formEndpoint || `mailto:${profile.email}`} method="post" data-email={profile.email} data-endpoint={profile.formEndpoint}>
+        <div class="field"><label for="c-name">Name</label><input id="c-name" name="name" autocomplete="name" required /></div>
+        <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required /></div>
+        <div class="field"><label for="c-msg">Message</label><textarea id="c-msg" name="message" rows="5" required></textarea></div>
+        <button type="submit" class="btn btn-primary">Send message</button>
+        <p class="note" role="status"></p>
+      </form>
+    </div>
+  </div>
+</Base>
+
+<script is:inline>
+  (function () {
+    var f = document.getElementById('contact-form'), note = f.querySelector('.note');
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var d = new FormData(f);
+      if (f.dataset.endpoint) {
+        fetch(f.dataset.endpoint, { method: 'POST', body: d, headers: { Accept: 'application/json' } })
+          .then(function (r) { if (!r.ok) throw 0; f.reset(); note.textContent = 'Thanks, message sent!'; })
+          .catch(function () { note.textContent = 'Sorry, that did not go through. Please email me directly.'; });
+      } else {
+        // No form service set: open the visitor's email app with the message filled in.
+        location.href = 'mailto:' + f.dataset.email + '?subject=' + encodeURIComponent('Hello from ' + d.get('name')) +
+          '&body=' + encodeURIComponent(d.get('message') + '\n\n' + d.get('name') + ' <' + d.get('email') + '>');
+        note.textContent = 'Opening your email app…';
+      }
+    });
+  })();
+</script>
+
+<style>
+  .layout { padding: 72px 0 24px; display: flex; flex-wrap: wrap; gap: 64px; }
+  .info { flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+  h1 { font-size: 44px; line-height: 1.1; }
+  .info p { margin: 0; font-size: 17px; line-height: 1.6; }
+  .links { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 16px; }
+  .links a { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; text-decoration: none; color: var(--ink); font-weight: 500; overflow-wrap: anywhere; }
+  .links a:hover { color: var(--accent); }
+  .links svg { color: var(--accent); flex-shrink: 0; }
+  .form-card { flex: 1 1 420px; min-width: 0; border-radius: 20px; padding: 32px; }
+  form { display: flex; flex-direction: column; gap: 18px; }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  label { font-size: 14px; font-weight: 600; color: var(--ink); }
+  input, textarea { font: inherit; font-size: 15px; padding: 12px 14px; border: 1px solid var(--input-line); border-radius: 10px; background: var(--surface); color: var(--ink); width: 100%; }
+  button[type='submit'] { justify-content: center; min-height: 48px; font: 600 16px Inter, sans-serif; cursor: pointer; }
+  .note { margin: 0; font-size: 14px; min-height: 1em; }
+  @media (max-width: 640px) { .layout { padding-top: 48px; gap: 40px; } .form-card { padding: 22px; } h1 { font-size: 36px; } }
+</style>

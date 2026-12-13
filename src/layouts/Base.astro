@@ -1,0 +1,139 @@
+---
+import { profile } from '../data/site.js';
+const { title, description = `${profile.name}, ${profile.headline}. ${profile.intro}`, current } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const nav = [
+  { href: base, label: 'About', key: 'about' },
+  { href: `${base}experience/`, label: 'Experience', key: 'experience' },
+  { href: `${base}projects/`, label: 'Projects', key: 'projects' },
+  { href: `${base}contact/`, label: 'Contact', key: 'contact' },
+];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title ? `${title} · ${profile.name}` : `${profile.name} · ${profile.headline}`}</title>
+  <meta name="description" content={description} />
+  <meta property="og:title" content={`${profile.name} · ${profile.headline}`} />
+  <meta property="og:description" content={description} />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" />
+  <script is:inline>
+    // Set the theme before paint so there is no flash; remembered across pages.
+    (function () {
+      var t; try { t = localStorage.getItem('pf-theme'); } catch (e) {}
+      if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main">
+      <a class="brand" href={base}>{profile.name}</a>
+      <div class="nav-links">
+        {nav.map((n) => (
+          <a href={n.href} aria-current={current === n.key ? 'page' : undefined}>{n.label}</a>
+        ))}
+        <button type="button" class="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"></path></svg>
+        </button>
+        {profile.resumeUrl && <a class="btn-strong" href={profile.resumeUrl}>Download résumé</a>}
+      </div>
+    </nav>
+  </header>
+  <main id="main" class={`wrap ${Astro.props.mainClass ?? ''}`}>
+    <slot />
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>© {new Date().getFullYear()} {profile.name}</div>
+      <div>Built with Astro · Hosted on GitHub Pages</div>
+    </div>
+  </footer>
+  <script is:inline>
+    (function () {
+      var root = document.documentElement, btn = document.querySelector('.theme-toggle');
+      function sync() {
+        var dark = root.dataset.theme === 'dark';
+        btn.setAttribute('aria-pressed', dark);
+        btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+      }
+      sync();
+      btn.addEventListener('click', function () {
+        root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('pf-theme', root.dataset.theme); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+</body>
+</html>
+
+<style is:global>
+  :root, [data-theme='light'] {
+    --bg:#FAFAF9;--surface:#FFFFFF;--ink:#18181B;--text:#3F3F46;--muted:#52525B;--line:#E4E4E7;--line-strong:#D4D4D8;--input-line:#A1A1AA;--accent:#1D4ED8;--accent-strong:#1E3A8A;--primary:#1D4ED8;--strong-bg:#18181B;--on-strong:#FFFFFF;--chip:#F4F4F5;--media-bg:#EEF2FF;--media-text:#3730A3;--ok-bg:#DCFCE7;--ok-text:#166534;--ok-dot:#16A34A;
+    color-scheme: light;
+  }
+  [data-theme='dark'] {
+    --bg:#0B0B0F;--surface:#16161D;--ink:#F4F4F5;--text:#D4D4D8;--muted:#A1A1AA;--line:#2A2A33;--line-strong:#3F3F46;--input-line:#71717A;--accent:#7AA2FF;--accent-strong:#BFD3FF;--primary:#2563EB;--strong-bg:#F4F4F5;--on-strong:#18181B;--chip:#23232B;--media-bg:#1B1F3A;--media-text:#C7D2FE;--ok-bg:#0F2E1C;--ok-text:#86EFAC;--ok-dot:#22C55E;
+    color-scheme: dark;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; font-family: Inter, system-ui, sans-serif; color: var(--text); background: var(--bg); line-height: 1.5; }
+  h1, h2, h3 { color: var(--ink); font-family: 'Space Grotesk', system-ui, sans-serif; margin: 0; }
+  a { color: var(--accent); }
+  a:hover { color: var(--accent-strong); }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+  .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding-left: 32px; padding-right: 32px; }
+  main { flex-grow: 1; }
+  .skip { position: absolute; left: -9999px; top: 8px; background: var(--strong-bg); color: var(--on-strong); padding: 10px 14px; border-radius: 8px; z-index: 10; }
+  .skip:focus { left: 8px; }
+
+  .site-header { border-bottom: 1px solid var(--line); background: var(--surface); position: sticky; top: 0; z-index: 5; }
+  .nav { padding-top: 8px; padding-bottom: 8px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+  .brand { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px; color: var(--ink); text-decoration: none; }
+  .nav-links { display: flex; flex-wrap: wrap; gap: 4px 24px; font-size: 15px; font-weight: 500; align-items: center; }
+  .nav-links a:not(.btn-strong) { color: var(--text); text-decoration: none; padding: 12px 4px; }
+  .nav-links a:not(.btn-strong):hover, .nav-links a[aria-current='page'] { color: var(--accent); }
+  .theme-toggle { width: 44px; height: 44px; border: 1px solid var(--line-strong); border-radius: 8px; background: transparent; color: var(--ink); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .btn-strong { background: var(--strong-bg); color: var(--on-strong); padding: 12px 18px; border-radius: 8px; text-decoration: none; }
+  .btn-strong:hover { color: var(--on-strong); }
+
+  .site-footer { border-top: 1px solid var(--line); background: var(--surface); margin-top: 48px; }
+  .footer-inner { padding-top: 24px; padding-bottom: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--muted); }
+
+  .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+  .btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border-radius: 10px; font-weight: 600; text-decoration: none; }
+  .btn-primary { background: var(--primary); color: #FFFFFF; border: 0; }
+  .btn-primary:hover { color: #FFFFFF; }
+  .btn-outline { color: var(--ink); border: 1px solid var(--line-strong); background: var(--surface); }
+  .btn-outline:hover { color: var(--ink); }
+  .chip { font-size: 13px; background: var(--chip); color: var(--text); padding: 4px 10px; border-radius: 999px; }
+
+  /* Motion */
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .rise { animation: rise .5s ease-out both; }
+  .d1 { animation-delay: .08s; } .d2 { animation-delay: .16s; } .d3 { animation-delay: .24s; }
+  body, .site-header, .site-footer, .card, .btn, .chip, .theme-toggle, input, textarea { transition: background-color .3s ease, color .3s ease, border-color .3s ease; }
+  .lift { transition: background-color .3s, color .3s, border-color .3s, transform .2s ease, box-shadow .2s ease; }
+  .lift:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(0,0,0,.12); }
+  a, button { transition: background-color .2s, color .2s, border-color .2s, transform .15s, filter .2s; }
+  .btn:hover, button:hover { filter: brightness(1.08); }
+  a:active, button:active { transform: scale(.97); }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+  @media (max-width: 640px) {
+    .wrap { padding-left: 20px; padding-right: 20px; }
+    .nav-links { gap: 0 14px; font-size: 14px; }
+  }
+</style>
