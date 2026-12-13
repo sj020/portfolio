@@ -145,4 +145,4 @@ export const resumeHref = !profile.resumeUrl || /^https?:/.test(profile.resumeUr
 export const blogs = [];
 
 // Visitor analytics (GoatCounter: free, no cookies). Set to your site code, e.g. 'sidhant' for sidhant.goatcounter.com. Empty turns it off.
-export const goatcounter = '';
+export const goatcounter = 'sidhant';
