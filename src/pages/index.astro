@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { resumeHref, profile, about } from '../data/site.js';
+import { profile, about } from '../data/site.js';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const initials = profile.name.split(' ').map((w) => w[0]).join('');
 ---
@@ -12,7 +12,6 @@ const initials = profile.name.split(' ').map((w) => w[0]).join('');
       <p class="lead rise d1">{profile.intro}</p>
       <div class="ctas rise d2">
         <a class="btn btn-primary" href={`${base}projects/`}>See my work</a>
-        {profile.resumeUrl && <a class="btn btn-outline" href={resumeHref} target="_blank" rel="noopener">Resume</a>}
       </div>
     </div>
     {profile.photo
