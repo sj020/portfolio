@@ -43,12 +43,13 @@ const initials = profile.name.split(' ').map((w) => w[0]).join('');
   .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
   .photo { flex: 1 1 260px; max-width: 360px; width: 100%; height: auto; aspect-ratio: 1 / 1; border-radius: 24px; object-fit: cover; }
   .initials { display: flex; align-items: center; justify-content: center; background: var(--media-bg); color: var(--media-text); font-family: 'Space Grotesk', sans-serif; font-size: 96px; font-weight: 700; }
-  .about { border-top: 1px solid var(--line); padding: 64px 0 48px; display: flex; flex-wrap: wrap; gap: 56px; }
-  .about-text { flex: 1 1 280px; min-width: 0; }
+  .about { border-top: 1px solid var(--line); padding: 64px 0 48px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 64px; align-items: center; }
+  .about-text { min-width: 0; }
   h2 { font-size: 32px; margin-bottom: 16px; }
   .about-text p { margin: 0; font-size: 16px; line-height: 1.7; }
-  .stats { align-self: flex-start; flex: 2 1 560px; min-width: 0; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-  .stats li { padding: 24px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; }
-  .stat { font-family: 'Space Grotesk', sans-serif; font-size: 36px; font-weight: 700; color: var(--accent); }
-  @media (max-width: 640px) { .hero { padding: 56px 0 48px; gap: 32px; } .stats { flex-basis: 100%; } }
+  .stats { min-width: 0; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .stats li { padding: 18px 20px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+  .stat { font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700; color: var(--accent); }
+  @media (max-width: 760px) { .about { grid-template-columns: 1fr; gap: 32px; } }
+  @media (max-width: 640px) { .hero { padding: 56px 0 48px; gap: 32px; } }
 </style>
