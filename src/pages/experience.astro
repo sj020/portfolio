@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { profile, roles, education, experienceIntro } from '../data/site.js';
+import { resumeHref, profile, roles, education, experienceIntro } from '../data/site.js';
 ---
 <Base title="Experience" current="experience">
   <div class="layout">
@@ -8,7 +8,7 @@ import { profile, roles, education, experienceIntro } from '../data/site.js';
       <div class="eyebrow">Experience</div>
       <h1>My professional journey</h1>
       <p>{experienceIntro}</p>
-      {profile.resumeUrl && <a href={profile.resumeUrl} style="font-weight:600">Full résumé (PDF)</a>}
+      {profile.resumeUrl && <a href={resumeHref} target="_blank" rel="noopener" style="font-weight:600">Full résumé (PDF)</a>}
       <section aria-labelledby="edu-h" class="edu">
         <h2 id="edu-h" class="eyebrow">Education</h2>
         {education.map((e) => (

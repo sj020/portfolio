@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { profile, about } from '../data/site.js';
+import { resumeHref, profile, about } from '../data/site.js';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const initials = profile.name.split(' ').map((w) => w[0]).join('');
 ---
@@ -12,7 +12,7 @@ const initials = profile.name.split(' ').map((w) => w[0]).join('');
       <p class="lead rise d1">{profile.intro}</p>
       <div class="ctas rise d2">
         <a class="btn btn-primary" href={`${base}projects/`}>See my work</a>
-        <a class="btn btn-outline" href={`${base}contact/`}>Get in touch</a>
+        {profile.resumeUrl && <a class="btn btn-outline" href={resumeHref} target="_blank" rel="noopener">Resume</a>}
       </div>
     </div>
     {profile.photo
@@ -47,7 +47,7 @@ const initials = profile.name.split(' ').map((w) => w[0]).join('');
   .about-text { flex: 1 1 280px; min-width: 0; }
   h2 { font-size: 32px; margin-bottom: 16px; }
   .about-text p { margin: 0; font-size: 16px; line-height: 1.7; }
-  .stats { align-self: flex-start; flex: 2 1 560px; min-width: 0; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; }
+  .stats { align-self: flex-start; flex: 2 1 560px; min-width: 0; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px; }
   .stats li { padding: 24px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; }
   .stat { font-family: 'Space Grotesk', sans-serif; font-size: 36px; font-weight: 700; color: var(--accent); }
   @media (max-width: 640px) { .hero { padding: 56px 0 48px; gap: 32px; } .stats { flex-basis: 100%; } }

@@ -10,7 +10,7 @@ export const profile = {
   status: '',
   // Path or URL to a headshot (e.g. '/headshot.jpg' placed in /public). Empty shows initials.
   photo: '',
-  // URL to a résumé PDF. Empty hides every "Download résumé" link.
+  // Résumé PDF: put the file in /public and set its path (e.g. 'resume.pdf'). Empty hides every résumé link.
   resumeUrl: '',
   email: 'sidhantjainoff@gmail.com',
   linkedin: 'https://www.linkedin.com/in/sidjain20',
@@ -24,10 +24,12 @@ export const profile = {
 export const about = {
   story:
     "I started out in Mechanical Engineering at Shiv Nadar University, then moved into data at Cognizant, building NLP and machine learning models for document classification and customer segmentation. After a PGP in Data Science at Praxis Business School, I built GPT-4 chatbots and document extraction pipelines at PwC India. At KPMG Global I built multi-agent RAG applications on Azure, and today I'm a Senior AI Engineer at Tredence.",
+  // Counts are estimates from the résumé; edit freely.
   highlights: [
-    { value: '6+', label: 'Years in data science and AI' },
-    { value: '$200K', label: 'Revenue from IntelliDOT, a multi-agent RAG app' },
-    { value: '20K+', label: 'Employees served by a GPT-4 finance chatbot' },
+    { value: '6+', label: 'Years of experience' },
+    { value: '10+', label: 'Projects shipped' },
+    { value: '7+', label: 'Clients served' },
+    { value: '5', label: 'Industries covered' },
   ],
 };
 
@@ -132,3 +134,8 @@ export const skills = [
 export const contact = {
   blurb: "Have a role, a project or an idea in mind? I'd be glad to hear from you.",
 };
+
+// Résumé link with the site's base path added for local files.
+export const resumeHref = !profile.resumeUrl || /^https?:/.test(profile.resumeUrl)
+  ? profile.resumeUrl
+  : import.meta.env.BASE_URL.replace(/\/?$/, '/') + profile.resumeUrl.replace(/^\//, '');
